@@ -4,7 +4,7 @@ async function checkTables() {
     const connection = await mysql.createConnection({
         host: '51.210.223.180',
         user: 'gs111663',
-        password: '0zf9hg2p',
+        password: 'ASWQ21',
         database: 'gs111663'
     });
 
