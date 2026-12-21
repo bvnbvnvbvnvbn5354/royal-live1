@@ -393,12 +393,15 @@
                 const skinId = Number(user.skin);
                 const playerSkinImage = document.getElementById('playerSkinImage');
                 playerSkinImage.src = `https://assets.open.mp/assets/images/skins/${Number.isInteger(skinId) && skinId >= 0 ? skinId : 1}.png`;
+                const phoneDisplay = user.phone === 0 || user.phone === '0' || user.phone === null || user.phone === undefined || user.phone === ''
+                    ? 'لا يوجد رقم هاتف'
+                    : user.phone;
                 document.getElementById('welcome').textContent = `مرحباً، ${user.username}`;
                 document.getElementById('headerUser').textContent = user.username;
                 document.getElementById('moneyDisplay').textContent = formatMoney(user.money);
                 document.getElementById('usernameDisplay').textContent = user.username;
-                document.getElementById('userIdDisplay').textContent = user.uid;
-                document.getElementById('userIdDisplay2').textContent = user.uid;
+                document.getElementById('userIdDisplay').textContent = phoneDisplay;
+                document.getElementById('userIdDisplay2').textContent = phoneDisplay;
                 document.getElementById('haweyaDisplay').textContent = user.haweya || 'غير متوفر';
                 document.getElementById('haweyaDisplay2').textContent = user.haweya || 'غير متوفر';
                 document.getElementById('transferBalance').textContent = formatMoney(user.money);
@@ -552,3 +555,4 @@
     </script>
 </body>
 </html>
+
