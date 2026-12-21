@@ -72,6 +72,16 @@
                         </div>
                     </div>
 
+                    <div class="player-skin-card">
+                        <div class="player-skin-info">
+                            <span class="player-skin-label">سكن اللاعب</span>
+                            <strong>الشخصية الحالية</strong>
+                        </div>
+                        <div class="player-skin-preview">
+                            <img id="playerSkinImage" src="https://assets.open.mp/assets/images/skins/1.png" alt="صورة سكن اللاعب">
+                        </div>
+                    </div>
+
                     <div class="stats">
                         <div class="stat-card accent">
                             <div class="label"><span class="ico"><i class="fa-solid fa-wallet"></i></span> الرصيد الحالي</div>
@@ -380,6 +390,9 @@
                     return;
                 }
                 const user = data.user;
+                const skinId = Number(user.skin);
+                const playerSkinImage = document.getElementById('playerSkinImage');
+                playerSkinImage.src = `https://assets.open.mp/assets/images/skins/${Number.isInteger(skinId) && skinId >= 0 ? skinId : 1}.png`;
                 document.getElementById('welcome').textContent = `مرحباً، ${user.username}`;
                 document.getElementById('headerUser').textContent = user.username;
                 document.getElementById('moneyDisplay').textContent = formatMoney(user.money);
